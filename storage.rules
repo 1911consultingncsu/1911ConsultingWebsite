@@ -1,0 +1,36 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isAdmin() {
+      return request.auth != null && request.auth.token.email in [
+        'marshalherrmann@gmail.com',
+        '1911consulting-org@ncsu.edu',
+        '1911consultingncsu@gmail.com'
+      ];
+    }
+
+    match /{allPaths=**} {
+      // Admins can do everything
+      allow read, write: if isAdmin();
+      
+      // Resumes: Public can upload up to 5MB, strictly PDF content
+      match /resumes/{userId}/{fileName} {
+        allow create: if (
+          request.resource.size < 5 * 1024 * 1024 &&
+          request.resource.contentType == 'application/pdf'
+        );
+      }
+      
+      // Faculty docs: Public can upload up to 10MB
+      match /faculty/docs/{fileName} {
+        allow create: if (
+          request.resource.size < 10 * 1024 * 1024 &&
+          (request.resource.contentType == 'application/pdf' || 
+           request.resource.contentType == 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' ||
+           request.resource.contentType == 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+        );
+      }
+    }
+  }
+}

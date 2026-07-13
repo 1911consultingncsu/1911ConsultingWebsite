@@ -1,0 +1,32 @@
+{
+  "apphosting": {
+    "backendId": "new1911consulting",
+    "rootDir": "/",
+    "ignore": [
+      "node_modules",
+      ".git",
+      "firebase-debug.log",
+      "firebase-debug.*.log",
+      "functions"
+    ],
+    "alwaysDeployFromSource": true
+  },
+  "firestore": {
+    "database": "(default)",
+    "location": "us-central1",
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "auth": {
+    "providers": {
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "1911 Consulting Admin",
+        "supportEmail": "marshalherrmann@gmail.com"
+      }
+    }
+  },
+  "storage": {
+    "rules": "storage.rules",
+    "bucket": "consulting-1911-app-v2.firebasestorage.app"
+  }
+}
