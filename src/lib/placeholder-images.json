@@ -1,0 +1,28 @@
+{
+  "placeholderImages": [
+    {
+      "id": "hero-building",
+      "description": "NC State University 1911 Building",
+      "imageUrl": "https://picsum.photos/seed/ncs1911/1200/800",
+      "imageHint": "university building architecture"
+    },
+    {
+      "id": "about-1",
+      "description": "Consultants collaborating",
+      "imageUrl": "/1911a.jpg",
+      "imageHint": "students collaborating"
+    },
+    {
+      "id": "about-2",
+      "description": "University library setting",
+      "imageUrl": "/1911b.jpg",
+      "imageHint": "university library"
+    },
+    {
+      "id": "about-3",
+      "description": "Strategic planning session",
+      "imageUrl": "/1911c.jpg",
+      "imageHint": "strategic meeting"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+
+{
+  "entities": {
+    "ConsultantApplication": {
+      "title": "Consultant Application",
+      "description": "Application for the student consultant track",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string" },
+        "ncsuEmail": { "type": "string" },
+        "personalEmail": { "type": "string" },
+        "phone": { "type": "string" },
+        "year": { "type": "string" },
+        "major": { "type": "string" },
+        "minor": { "type": "string" },
+        "gpa": { "type": "string" },
+        "linkedin": { "type": "string" },
+        "hoursPerWeek": { "type": "string" },
+        "availability": { "type": "object" },
+        "priorExperience": { "type": "boolean" },
+        "priorExperienceDesc": { "type": "string" },
+        "skillsRatings": { "type": "object" },
+        "tools": { "type": "array" },
+        "answers": { "type": "object" },
+        "resumeUrl": { "type": "string" },
+        "resumeText": { "type": "string" },
+        "heardFrom": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "in_review", "accepted", "declined"] },
+        "submittedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "AssociateApplication": {
+      "title": "Associate Application",
+      "description": "Application for the associate member track",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string" },
+        "ncsuEmail": { "type": "string" },
+        "personalEmail": { "type": "string" },
+        "year": { "type": "string" },
+        "major": { "type": "string" },
+        "interests": { "type": "array" },
+        "goal": { "type": "string" },
+        "why1911": { "type": "string" },
+        "interestedInConsulting": { "type": "string" },
+        "resumeUrl": { "type": "string" },
+        "resumeText": { "type": "string" },
+        "heardFrom": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "in_review", "accepted", "declined"] },
+        "submittedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "FacultyRequest": {
+      "title": "Faculty Project Request",
+      "description": "Project intake from NC State faculty/staff",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string" },
+        "title": { "type": "string" },
+        "department": { "type": "string" },
+        "ncsuEmail": { "type": "string" },
+        "phone": { "type": "string" },
+        "contactMethod": { "type": "string" },
+        "projectTitle": { "type": "string" },
+        "problem": { "type": "string" },
+        "success": { "type": "string" },
+        "deliverables": { "type": "array" },
+        "deadline": { "type": "string" },
+        "size": { "type": "string" },
+        "consultants": { "type": "string" },
+        "confidentiality": { "type": "boolean" },
+        "confidentialityNotes": { "type": "string" },
+        "backgroundDocsUrl": { "type": "string" },
+        "heardFrom": { "type": "string" },
+        "status": { "type": "string", "enum": ["new", "in_review", "accepted", "declined"] },
+        "submittedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "InterestNotification": {
+      "title": "Interest Notification",
+      "description": "Emails for users wanting to be notified when applications open",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string" },
+        "year": { "type": "string" },
+        "email": { "type": "string" },
+        "track": { "type": "string" },
+        "submittedAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "auth": {
+    "providers": ["password"]
+  },
+  "firestore": {
+    "/consultant_applications/{id}": {
+      "schema": "ConsultantApplication",
+      "description": "Stores consultant applications"
+    },
+    "/associate_applications/{id}": {
+      "schema": "AssociateApplication",
+      "description": "Stores associate applications"
+    },
+    "/faculty_requests/{id}": {
+      "schema": "FacultyRequest",
+      "description": "Stores faculty project requests"
+    },
+    "/interest_notifications/{id}": {
+      "schema": "InterestNotification",
+      "description": "Stores notification requests for when apps open"
+    }
+  }
+}
