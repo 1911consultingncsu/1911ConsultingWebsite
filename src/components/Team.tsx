@@ -16,7 +16,7 @@ export default function Team() {
   const renderMember = (member: typeof board[0], i: number) => {
     return (
       <div key={`${member.name}-${i}`} className="flex-shrink-0 w-[280px] md:w-[320px] group relative bg-white/5 overflow-hidden flex flex-col border border-white/5 mx-2">
-        <div className="aspect-[4/5] relative grayscale hover:grayscale-0 transition-all duration-500 overflow-hidden">
+        <div className="aspect-[4/5] relative transition-all duration-500 overflow-hidden">
           <Image 
             src={member.img} 
             alt={member.name} 

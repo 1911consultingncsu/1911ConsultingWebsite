@@ -85,9 +85,14 @@ export default function Header() {
               {item.label}
             </Link>
           ))}
-          <Button asChild className="bg-accent text-white rounded-none w-full py-8 text-lg font-headline">
-            <Link href="/#join" onClick={() => setMobileMenuOpen(false)}>Apply Now</Link>
-          </Button>
+          <div className="flex flex-col gap-4 w-full">
+            <Button asChild className="bg-accent text-white rounded-none w-full py-8 text-lg font-headline">
+              <Link href="/#join" onClick={() => setMobileMenuOpen(false)}>Interest Form</Link>
+            </Button>
+            <Button asChild className="bg-transparent border border-white/20 text-white rounded-none w-full py-8 text-lg font-headline hover:bg-white/10">
+              <Link href="#footer" onClick={() => setMobileMenuOpen(false)}>Contact Us</Link>
+            </Button>
+          </div>
         </div>
       )}
     </header>
