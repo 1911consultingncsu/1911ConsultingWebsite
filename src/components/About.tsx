@@ -24,27 +24,27 @@ export default function About() {
 
         <div className="grid grid-cols-2 gap-4 h-[500px]">
           <div className="relative col-span-1 row-span-2 overflow-hidden bg-secondary">
-            <Image 
-              src="/1911a.jpg" 
-              alt="Consultants collaborating" 
-              fill 
-              className="object-cover grayscale hover:grayscale-0 transition-all duration-700" 
+            <Image
+              src="/1911a.jpg"
+              alt="Consultants collaborating"
+              fill
+              className="object-cover"
             />
           </div>
           <div className="relative overflow-hidden bg-secondary">
-             <Image 
-              src="/1911b.jpg" 
-              alt="University library setting" 
-              fill 
-              className="object-cover grayscale hover:grayscale-0 transition-all duration-700"
+            <Image
+              src="/1911b.jpg"
+              alt="University library setting"
+              fill
+              className="object-cover"
             />
           </div>
           <div className="relative overflow-hidden bg-secondary">
-             <Image 
-              src="/1911c.jpg" 
-              alt="Strategic planning session" 
-              fill 
-              className="object-cover grayscale hover:grayscale-0 transition-all duration-700"
+            <Image
+              src="/1911c.jpg"
+              alt="Strategic planning session"
+              fill
+              className="object-cover"
             />
           </div>
         </div>

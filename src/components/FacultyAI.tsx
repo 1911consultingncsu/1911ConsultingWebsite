@@ -42,16 +42,16 @@ export default function FacultyAI() {
             <p className="text-white/60 text-lg font-light mb-10 leading-relaxed max-w-lg">
               Have a research challenge or departmental bottleneck? Use our AI assistant to instantly transform your problem into a structured student consulting proposal.
             </p>
-            
+
             <div className="space-y-4 max-w-lg">
-              <Textarea 
-                placeholder="Describe your research problem, departmental challenge, or project vision..." 
+              <Textarea
+                placeholder="Describe your research problem, departmental challenge, or project vision..."
                 className="bg-white/5 border-white/20 text-white placeholder:text-white/30 h-40 focus:border-accent resize-none rounded-none"
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
               />
-              <Button 
-                onClick={handleGenerate} 
+              <Button
+                onClick={handleGenerate}
                 disabled={loading || !description}
                 className="w-full bg-accent text-primary hover:bg-accent/90 py-6 rounded-none uppercase text-xs font-bold tracking-widest"
               >
@@ -73,14 +73,14 @@ export default function FacultyAI() {
                   <Card key={i} className="bg-white rounded-none border-none shadow-xl overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-500">
                     <CardHeader className="bg-secondary/30 border-b border-border">
                       <div className="flex justify-between items-start mb-2">
-                        <span className="text-[10px] font-bold text-accent uppercase tracking-widest">Proposal 0{i+1}</span>
+                        <span className="text-[10px] font-bold text-accent uppercase tracking-widest">Proposal 0{i + 1}</span>
                         <Badge variant="outline" className="text-primary border-primary/20 text-[10px]">{idea.estimatedDuration}</Badge>
                       </div>
                       <CardTitle className="text-primary text-2xl font-headline">{idea.title}</CardTitle>
                     </CardHeader>
                     <CardContent className="pt-6 space-y-6">
                       <p className="text-foreground/70 leading-relaxed font-light">{idea.description}</p>
-                      
+
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
                           <h4 className="flex items-center gap-2 text-primary font-bold text-[10px] uppercase tracking-widest mb-3">
