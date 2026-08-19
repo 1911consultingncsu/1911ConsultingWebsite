@@ -11,6 +11,7 @@ export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navItems = [
+    { label: "Interest Form", href: "/interest-form" },
     { label: "Submit a Project", href: "https://forms.gle/vtTPQE1tkVu96EQZA" },
   ];
 
@@ -47,15 +48,15 @@ export default function Header() {
         <div className="flex gap-4">
           <Button
             asChild
-            className="rounded-none px-8 py-4 uppercase text-xs font-bold tracking-widest transition-all shadow-lg bg-white text-primary hover:bg-secondary"
+            className="rounded-none px-8 py-4 uppercase text-xs font-bold tracking-widest transition-all shadow-lg bg-accent text-white hover:bg-accent/90"
           >
-            <Link href="/#join">Interest Form</Link>
+            <Link href="/apply">Apply</Link>
           </Button>
           <Button
             asChild
-            className="rounded-none px-8 py-4 uppercase text-xs font-bold tracking-widest transition-all shadow-lg border border-white/20 bg-transparent text-white hover:bg-white/10"
+            className="rounded-none px-8 py-4 uppercase text-xs font-bold tracking-widest transition-all shadow-lg bg-white text-primary hover:bg-secondary"
           >
-            <Link href="#footer">Contact Us</Link>
+            <Link href="/#footer">Contact Us</Link>
           </Button>
         </div>
       </nav>
@@ -87,10 +88,10 @@ export default function Header() {
           ))}
           <div className="flex flex-col gap-4 w-full">
             <Button asChild className="bg-accent text-white rounded-none w-full py-8 text-lg font-headline">
-              <Link href="/#join" onClick={() => setMobileMenuOpen(false)}>Interest Form</Link>
+              <Link href="/apply" onClick={() => setMobileMenuOpen(false)}>Apply</Link>
             </Button>
-            <Button asChild className="bg-transparent border border-white/20 text-white rounded-none w-full py-8 text-lg font-headline hover:bg-white/10">
-              <Link href="#footer" onClick={() => setMobileMenuOpen(false)}>Contact Us</Link>
+            <Button asChild className="bg-white text-primary hover:bg-secondary rounded-none w-full py-8 text-lg font-headline">
+              <Link href="/#footer" onClick={() => setMobileMenuOpen(false)}>Contact Us</Link>
             </Button>
           </div>
         </div>
